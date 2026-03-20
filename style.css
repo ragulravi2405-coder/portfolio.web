@@ -4,6 +4,7 @@
    ═══════════════════════════════════════════ */
 
 /* ── RESET ── */
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
 body {
@@ -147,7 +148,24 @@ body.hovering .cursor-ring {
 
 .hero-content { flex: 1; max-width: 600px; z-index: 1; }
 .hero-visual   { flex: 1; max-width: 500px; z-index: 1; }
+/* ===== PROFILE IMAGE FIX ===== */
+.profile-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
 
+.profile-img {
+  
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--green);
+  box-shadow: 0 0 25px rgba(0,255,136,0.4);
+    margin-top: 80px;
+}
 /* Hero Tag */
 .hero-tag {
   display: inline-flex; align-items: center; gap: 8px;
