@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rahul R — Full Stack Developer</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Clash+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <!-- Fallback for Clash Display -->
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NOISE OVERLAY -->
+  <div class="noise"></div>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="#hero" class="nav-logo">
+      <span class="logo-bracket">&lt;</span>RR<span class="logo-bracket">/&gt;</span>
+    </a>
+    <div class="nav-center" id="navLinks">
+      <a href="#about" class="nav-item">About</a>
+      <a href="#skills" class="nav-item">Skills</a>
+      <a href="#projects" class="nav-item">Projects</a>
+      <a href="#experience" class="nav-item">Experience</a>
+      <a href="#contact" class="nav-item">Contact</a>
+    </div>
+    <a href="https://github.com/ragulravi2405-coder" target="_blank" class="nav-gh">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <canvas id="matrixCanvas"></canvas>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="tag-dot"></span>
+        <span id="typingStatus">Available for Opportunities</span>
+      </div>
+
+      <h1 class="hero-name">
+        <span class="name-line" data-text="RAHUL">RAHUL</span>
+        <span class="name-line accent-line" data-text="R.">R.</span>
+      </h1>
+
+      <div class="hero-role">
+        <span class="role-prefix">_</span>
+        <span class="typed-role" id="typedRole"></span>
+        <span class="cursor-blink">|</span>
+      </div>
+
+      <p class="hero-bio">
+        CS Engineering student passionate about building scalable web applications.
+        Python · SQL · Full Stack Web Dev from Kanyakumari, Tamil Nadu.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">
+          <span>View Projects</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://github.com/ragulravi2405-coder" target="_blank" class="btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub Profile
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hstat">
+          <span class="hstat-num" data-target="2">0</span>
+          <span class="hstat-label">Internships</span>
+        </div>
+        <div class="hstat-sep"></div>
+        <div class="hstat">
+          <span class="hstat-num" data-target="2">0</span>
+          <span class="hstat-label">Projects</span>
+        </div>
+        <div class="hstat-sep"></div>
+        <div class="hstat">
+          <span class="hstat-num" data-target="6">0</span>
+          <span class="hstat-label">Certifications</span>
+        </div>
+        <div class="hstat-sep"></div>
+        <div class="hstat">
+          <span class="hstat-num" data-target="6">0</span>
+          <span class="hstat-label">Tech Stack</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="code-window">
+        <div class="cw-topbar">
+          <div class="cw-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+          <span class="cw-filename">rahul.py</span>
+          <span class="cw-lang">Python</span>
+        </div>
+        <pre class="cw-code"><span class="py-kw">class</span> <span class="py-cls">RahulR</span>:
+    <span class="py-kw">def</span> <span class="py-fn">__init__</span>(self):
+        self.name    = <span class="py-str">"Rahul R"</span>
+        self.role    = <span class="py-str">"Full Stack Dev"</span>
+        self.edu     = <span class="py-str">"CSE @ VCOE"</span>
+        self.year    = <span class="py-str">"2023–2027"</span>
+        self.located = <span class="py-str">"Kanyakumari, TN"</span>
+
+    <span class="py-kw">def</span> <span class="py-fn">skills</span>(self):
+        <span class="py-kw">return</span> {
+            <span class="py-str">"frontend"</span>: [<span class="py-str">"HTML"</span>, <span class="py-str">"CSS"</span>, <span class="py-str">"JS"</span>],
+            <span class="py-str">"backend"</span>:  [<span class="py-str">"Python"</span>, <span class="py-str">"Flask"</span>, <span class="py-str">"SQL"</span>],
+            <span class="py-str">"tools"</span>:    [<span class="py-str">"Git"</span>, <span class="py-str">"IBM Cognos"</span>],
+        }
+
+    <span class="py-kw">def</span> <span class="py-fn">goal</span>(self):
+        <span class="py-kw">return</span> <span class="py-str">"Build. Learn. Grow. 🚀"</span>
+
+<span class="py-cm"># Instantiate</span>
+me = <span class="py-fn">RahulR</span>()
+<span class="py-fn">print</span>(me.<span class="py-fn">goal</span>())</pre>
+      </div>
+      <div class="floating-badges">
+        <div class="fbadge" style="--delay:0s;--x:-10px;--y:-5px">Python 🐍</div>
+        <div class="fbadge" style="--delay:0.4s;--x:15px;--y:10px">SQL 🗄️</div>
+        <div class="fbadge" style="--delay:0.8s;--x:-5px;--y:20px">Flask ⚗️</div>
+        <div class="fbadge" style="--delay:1.2s;--x:20px;--y:-15px">IBM Cognos 📊</div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="si-line"></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ ABOUT ═══════════════════ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="sec-label">01 // about_me</div>
+      <h2 class="sec-title">Who I Am</h2>
+
+      <div class="about-grid">
+        <div class="about-text" data-reveal>
+          <p>I'm a <strong>Computer Science Engineering</strong> student at Vins Christian College of Engineering (2023–2027), passionate about creating efficient, scalable web applications that solve real-world problems.</p>
+          <p>With hands-on experience from two internships — Python development at <strong>NIM Technologies</strong> and data analytics with <strong>IBM Cognos</strong> — I've worked across the full stack from REST APIs to interactive dashboards.</p>
+          <p>I believe in writing clean code, continuous learning, and turning ideas into working products.</p>
+
+          <div class="about-contacts">
+            <a href="tel:+919514701296" class="ac-link">
+              <span class="ac-icon">📞</span>+91 9514701296
+            </a>
+            <a href="mailto:ragulravi2405@gmail.com" class="ac-link">
+              <span class="ac-icon">✉️</span>ragulravi2405@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/rahul-rahul-6536022a0" target="_blank" class="ac-link">
+              <span class="ac-icon">🔗</span>LinkedIn Profile
+            </a>
+            <a href="https://github.com/ragulravi2405-coder" target="_blank" class="ac-link">
+              <span class="ac-icon">🐙</span>github.com/ragulravi2405-coder
+            </a>
+          </div>
+        </div>
+
+        <div class="about-cards" data-reveal>
+          <div class="acard">
+            <div class="acard-icon">🎓</div>
+            <div class="acard-title">Education</div>
+            <div class="acard-detail">VCOE — B.E. CSE</div>
+            <div class="acard-sub">2023 – 2027</div>
+          </div>
+          <div class="acard">
+            <div class="acard-icon">📍</div>
+            <div class="acard-title">Location</div>
+            <div class="acard-detail">Kanyakumari</div>
+            <div class="acard-sub">Tamil Nadu, India</div>
+          </div>
+          <div class="acard">
+            <div class="acard-icon">💼</div>
+            <div class="acard-title">Experience</div>
+            <div class="acard-detail">2 Internships</div>
+            <div class="acard-sub">IBM + NIM Technologies</div>
+          </div>
+          <div class="acard">
+            <div class="acard-icon">🏆</div>
+            <div class="acard-title">Certifications</div>
+            <div class="acard-detail">6+ Certs</div>
+            <div class="acard-sub">IBM · Infosys · Tata</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SKILLS ═══════════════════ -->
+  <section class="section section-alt" id="skills">
+    <div class="container">
+      <div class="sec-label">02 // tech_stack</div>
+      <h2 class="sec-title">Skills & Technologies</h2>
+
+      <div class="skills-wrapper">
+        <div class="skill-group" data-reveal>
+          <div class="sg-header">
+            <span class="sg-icon">🖥️</span>
+            <h3>Frontend Development</h3>
+          </div>
+          <div class="sg-items">
+            <div class="skill-pill" data-pct="85">
+              <div class="sp-top"><span class="sp-name">HTML5</span><span class="sp-pct">85%</span></div>
+              <div class="sp-bar"><div class="sp-fill" style="--w:85%"></div></div>
+            </div>
+            <div class="skill-pill" data-pct="80">
+              <div class="sp-top"><span class="sp-name">CSS3</span><span class="sp-pct">80%</span></div>
+              <div class="sp-bar"><div class="sp-fill" style="--w:80%"></div></div>
+            </div>
+            <div class="skill-pill" data-pct="75">
+              <div class="sp-top"><span class="sp-name">JavaScript</span><span class="sp-pct">75%</span></div>
+              <div class="sp-bar"><div class="sp-fill" style="--w:75%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-group" data-reveal>
+          <div class="sg-header">
+            <span class="sg-icon">⚙️</span>
+            <h3>Backend Development</h3>
+          </div>
+          <div class="sg-items">
+            <div class="skill-pill">
+              <div class="sp-top"><span class="sp-name">Python</span><span class="sp-pct">80%</span></div>
+              <div class="sp-bar"><div class="sp-fill" style="--w:80%"></div></div>
+            </div>
+            <div class="skill-pill">
+              <div class="sp-top"><span class="sp-name">Flask</span><span class="sp-pct">72%</span></div>
+              <div class="sp-bar"><div class="sp-fill" style="--w:72%"></div></div>
+            </div>
+            <div class="skill-pill">
+              <div class="sp-top"><span class="sp-name">SQL</span><span class="sp-pct">78%</span></div>
+              <div class="sp-bar"><div class="sp-fill" style="--w:78%"></div></div>
+            </div>
+            <div class="skill-pill">
+              <div class="sp-top"><span class="sp-name">C++</span><span class="sp-pct">65%</span></div>
+              <div class="sp-bar"><div class="sp-fill" style="--w:65%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-group" data-reveal>
+          <div class="sg-header">
+            <span class="sg-icon">📊</span>
+            <h3>Tools & Analytics</h3>
+          </div>
+          <div class="sg-items">
+            <div class="skill-pill">
+              <div class="sp-top"><span class="sp-name">IBM Cognos Analytics</span><span class="sp-pct">70%</span></div>
+              <div class="sp-bar"><div class="sp-fill" style="--w:70%"></div></div>
+            </div>
+            <div class="skill-pill">
+              <div class="sp-top"><span class="sp-name">Git & GitHub</span><span class="sp-pct">75%</span></div>
+              <div class="sp-bar"><div class="sp-fill" style="--w:75%"></div></div>
+            </div>
+            <div class="skill-pill">
+              <div class="sp-top"><span class="sp-name">REST APIs</span><span class="sp-pct">72%</span></div>
+              <div class="sp-bar"><div class="sp-fill" style="--w:72%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-group" data-reveal>
+          <div class="sg-header">
+            <span class="sg-icon">🧠</span>
+            <h3>Core Computer Science</h3>
+          </div>
+          <div class="sg-items">
+            <div class="skill-pill">
+              <div class="sp-top"><span class="sp-name">Data Structures</span><span class="sp-pct">78%</span></div>
+              <div class="sp-bar"><div class="sp-fill" style="--w:78%"></div></div>
+            </div>
+            <div class="skill-pill">
+              <div class="sp-top"><span class="sp-name">Algorithms</span><span class="sp-pct">72%</span></div>
+              <div class="sp-bar"><div class="sp-fill" style="--w:72%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Tags -->
+      <div class="tech-orbit" data-reveal>
+        <div class="to-label">Technologies I work with</div>
+        <div class="tech-tags">
+          <span class="tech-tag">Python</span><span class="tech-tag">HTML5</span>
+          <span class="tech-tag">CSS3</span><span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">Flask</span><span class="tech-tag">SQL</span>
+          <span class="tech-tag">C++</span><span class="tech-tag">IBM Cognos</span>
+          <span class="tech-tag">Git</span><span class="tech-tag">REST APIs</span>
+          <span class="tech-tag">Data Structures</span><span class="tech-tag">Algorithms</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ PROJECTS ═══════════════════ -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="sec-label">03 // projects</div>
+      <h2 class="sec-title">Featured Projects</h2>
+      <p class="sec-sub">Projects from my GitHub — built with real tools, solving real problems.</p>
+
+      <div class="projects-grid" id="projectsGrid">
+
+        <!-- PROJECT 1: Personal Habit Tracker -->
+        <div class="proj-card featured" data-reveal>
+          <div class="pc-header">
+            <div class="pc-icon">📅</div>
+            <div class="pc-links">
+              <a href="https://github.com/ragulravi2405-coder" target="_blank" class="pc-link" title="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="pc-featured-badge">⭐ Featured Project</div>
+          <h3 class="pc-title">Personal Habit Tracker</h3>
+          <p class="pc-date">Feb 2026</p>
+          <p class="pc-desc">A web application to track daily habits and build better routines. Users can add, edit, and monitor their habits through a clean and intuitive interface, helping them stay consistent with their goals.</p>
+          <ul class="pc-features">
+            <li>Add, edit, and delete custom habits</li>
+            <li>Daily progress monitoring with visual indicators</li>
+            <li>Simple and responsive UI for all devices</li>
+            <li>Local persistence for habit data</li>
+          </ul>
+          <div class="pc-stack">
+            <span class="pcs">HTML</span><span class="pcs">CSS</span><span class="pcs">JavaScript</span>
+          </div>
+          <div class="pc-actions">
+            <a href="https://github.com/ragulravi2405-coder" target="_blank" class="pc-btn-gh">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              Source Code
+            </a>
+            <span class="pc-vercel-note">Deploy on Vercel →</span>
+          </div>
+        </div>
+
+        <!-- PROJECT 2: Recipe Book Application -->
+        <div class="proj-card featured" data-reveal>
+          <div class="pc-header">
+            <div class="pc-icon">🍽️</div>
+            <div class="pc-links">
+              <a href="https://github.com/ragulravi2405-coder" target="_blank" class="pc-link" title="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="pc-featured-badge">⭐ Featured Project</div>
+          <h3 class="pc-title">Recipe Book Application</h3>
+          <p class="pc-date">Nov 2025 – Dec 2025</p>
+          <p class="pc-desc">A full-stack recipe management application with complete CRUD functionality. Built using Python and Flask for the backend, with SQL database integration and a clean HTML/CSS frontend for browsing and managing recipes.</p>
+          <ul class="pc-features">
+            <li>Full CRUD — Create, Read, Update, Delete recipes</li>
+            <li>Python Flask backend with SQL database</li>
+            <li>REST API integration for data management</li>
+            <li>Responsive HTML/CSS frontend</li>
+          </ul>
+          <div class="pc-stack">
+            <span class="pcs">Python</span><span class="pcs">Flask</span><span class="pcs">SQL</span><span class="pcs">HTML</span><span class="pcs">CSS</span>
+          </div>
+          <div class="pc-actions">
+            <a href="https://github.com/ragulravi2405-coder" target="_blank" class="pc-btn-gh">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              Source Code
+            </a>
+            <span class="pc-vercel-note">Deploy on Vercel →</span>
+          </div>
+        </div>
+
+        <!-- PROJECT 3: IBM Cognos Dashboard -->
+        <div class="proj-card" data-reveal>
+          <div class="pc-header">
+            <div class="pc-icon">📈</div>
+            <div class="pc-links">
+              <a href="https://github.com/ragulravi2405-coder" target="_blank" class="pc-link" title="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="pc-title">IBM Cognos Analytics Dashboard</h3>
+          <p class="pc-date">2026 — Internship Project</p>
+          <p class="pc-desc">Created interactive dashboards and detailed reports using IBM Cognos Analytics as part of the virtual IBM internship. Worked with sample datasets to visualise business intelligence insights.</p>
+          <div class="pc-stack">
+            <span class="pcs">IBM Cognos</span><span class="pcs">Data Viz</span><span class="pcs">BI</span>
+          </div>
+          <div class="pc-actions">
+            <a href="https://github.com/ragulravi2405-coder" target="_blank" class="pc-btn-gh">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- GitHub CTA -->
+        <div class="proj-card gh-cta-card" data-reveal>
+          <div class="gh-cta-inner">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor" class="gh-cta-icon"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            <h3>More on GitHub</h3>
+            <p>Explore all repositories, contributions, and experiments on my GitHub profile.</p>
+            <a href="https://github.com/ragulravi2405-coder" target="_blank" class="btn-primary">
+              <span>@ragulravi2405-coder</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ EXPERIENCE ═══════════════════ -->
+  <section class="section section-alt" id="experience">
+    <div class="container">
+      <div class="sec-label">04 // experience</div>
+      <h2 class="sec-title">Work Experience</h2>
+
+      <div class="exp-timeline">
+
+        <div class="exp-item" data-reveal>
+          <div class="exp-dot"></div>
+          <div class="exp-card">
+            <div class="exp-meta">
+              <span class="exp-badge current">Current</span>
+              <span class="exp-date">2026 — Present</span>
+            </div>
+            <h3 class="exp-role">Cognos Analytics Intern</h3>
+            <div class="exp-company">IBM (Virtual Internship)</div>
+            <ul class="exp-points">
+              <li>Worked with IBM Cognos Analytics for data visualisation and reporting</li>
+              <li>Created interactive dashboards and reports using sample datasets</li>
+              <li>Gained hands-on knowledge in business intelligence and data analytics tools</li>
+            </ul>
+            <div class="exp-tags">
+              <span>IBM Cognos</span><span>Data Visualization</span><span>BI</span><span>Reporting</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item" data-reveal>
+          <div class="exp-dot"></div>
+          <div class="exp-card">
+            <div class="exp-meta">
+              <span class="exp-badge">Completed</span>
+              <span class="exp-date">Nov 2025 – Dec 2025</span>
+            </div>
+            <h3 class="exp-role">Python Development Intern</h3>
+            <div class="exp-company">NIM Technologies, Nagercoil</div>
+            <ul class="exp-points">
+              <li>Developed backend features using Python for production web applications</li>
+              <li>Built and integrated REST APIs for seamless application functionality</li>
+              <li>Performed basic database operations using SQL</li>
+            </ul>
+            <div class="exp-tags">
+              <span>Python</span><span>REST APIs</span><span>SQL</span><span>Backend</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CERTIFICATIONS ═══════════════════ -->
+  <section class="section" id="certifications">
+    <div class="container">
+      <div class="sec-label">05 // certifications</div>
+      <h2 class="sec-title">Certifications & Training</h2>
+
+      <div class="cert-grid">
+        <div class="cert-card" data-reveal>
+          <div class="cert-logo">🐍</div>
+          <div class="cert-info">
+            <h4>Advanced Diploma in Python Programming</h4>
+            <span class="cert-issuer">CSC, Nagercoil</span>
+            <span class="cert-date">Mar 2023 – Jul 2023</span>
+          </div>
+        </div>
+        <div class="cert-card" data-reveal>
+          <div class="cert-logo">🔷</div>
+          <div class="cert-info">
+            <h4>IBM Cognos Analytics Internship</h4>
+            <span class="cert-issuer">IBM Skills Build</span>
+            <span class="cert-date">2026</span>
+          </div>
+        </div>
+        <div class="cert-card" data-reveal>
+          <div class="cert-logo">🏆</div>
+          <div class="cert-info">
+            <h4>IBM Hackathon Participant</h4>
+            <span class="cert-issuer">IBM</span>
+            <span class="cert-date">2025</span>
+          </div>
+        </div>
+        <div class="cert-card" data-reveal>
+          <div class="cert-logo">⚡</div>
+          <div class="cert-info">
+            <h4>Python Stack Developer Certification</h4>
+            <span class="cert-issuer">NIM Technologies</span>
+            <span class="cert-date">2025</span>
+          </div>
+        </div>
+        <div class="cert-card" data-reveal>
+          <div class="cert-logo">🌐</div>
+          <div class="cert-info">
+            <h4>Full Stack Developer Certification</h4>
+            <span class="cert-issuer">CSC Computer Education</span>
+            <span class="cert-date">2025</span>
+          </div>
+        </div>
+        <div class="cert-card" data-reveal>
+          <div class="cert-logo">🎓</div>
+          <div class="cert-info">
+            <h4>Naan Mudhalvan Certification</h4>
+            <span class="cert-issuer">Infosys Springboard</span>
+            <span class="cert-date">2024</span>
+          </div>
+        </div>
+        <div class="cert-card" data-reveal>
+          <div class="cert-logo">🏅</div>
+          <div class="cert-info">
+            <h4>Tata Certification Program</h4>
+            <span class="cert-issuer">Tata Group</span>
+            <span class="cert-date">2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CONTACT ═══════════════════ -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="sec-label">06 // contact_me</div>
+      <h2 class="sec-title">Let's Connect</h2>
+      <p class="sec-sub">I'm actively looking for internship and entry-level opportunities. Feel free to reach out!</p>
+
+      <div class="contact-grid">
+        <div class="contact-left" data-reveal>
+          <div class="contact-card">
+            <h3>Get In Touch</h3>
+            <p>Whether you have an opportunity, a project idea, or just want to connect — my inbox is always open.</p>
+            <div class="contact-links">
+              <a href="mailto:ragulravi2405@gmail.com" class="clink">
+                <div class="clink-icon">✉️</div>
+                <div class="clink-text">
+                  <span class="clink-label">Email</span>
+                  <span class="clink-val">ragulravi2405@gmail.com</span>
+                </div>
+              </a>
+              <a href="tel:+919514701296" class="clink">
+                <div class="clink-icon">📞</div>
+                <div class="clink-text">
+                  <span class="clink-label">Phone</span>
+                  <span class="clink-val">+91 9514701296</span>
+                </div>
+              </a>
+              <a href="https://www.linkedin.com/in/rahul-rahul-6536022a0" target="_blank" class="clink">
+                <div class="clink-icon">💼</div>
+                <div class="clink-text">
+                  <span class="clink-label">LinkedIn</span>
+                  <span class="clink-val">rahul-rahul-6536022a0</span>
+                </div>
+              </a>
+              <a href="https://github.com/ragulravi2405-coder" target="_blank" class="clink">
+                <div class="clink-icon">🐙</div>
+                <div class="clink-text">
+                  <span class="clink-label">GitHub</span>
+                  <span class="clink-val">ragulravi2405-coder</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-right" data-reveal>
+          <form class="contact-form" id="contactForm">
+            <div class="cf-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="John Doe" required/>
+            </div>
+            <div class="cf-group">
+              <label>Your Email</label>
+              <input type="email" placeholder="john@example.com" required/>
+            </div>
+            <div class="cf-group">
+              <label>Subject</label>
+              <input type="text" placeholder="Internship Opportunity / Collaboration"/>
+            </div>
+            <div class="cf-group">
+              <label>Message</label>
+              <textarea rows="5" placeholder="Hi Rahul, I'd like to discuss..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary cf-submit">
+              <span>Send Message</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <span class="logo-bracket">&lt;</span>RR<span class="logo-bracket">/&gt;</span>
+        </div>
+        <p class="footer-copy">
+          Designed & Built by <strong>Rahul R</strong> · CSE Student · Kanyakumari, Tamil Nadu
+        </p>
+        <div class="footer-links">
+          <a href="https://github.com/ragulravi2405-coder" target="_blank">GitHub</a>
+          <a href="https://www.linkedin.com/in/rahul-rahul-6536022a0" target="_blank">LinkedIn</a>
+          <a href="mailto:ragulravi2405@gmail.com">Email</a>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span class="fb-tag">// Currently pursuing B.E. CSE @ VCOE (2023–2027)</span>
+        <span class="fb-status"><span class="status-dot"></span>Open to Opportunities</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
